@@ -61,11 +61,10 @@ import java.io.FileOutputStream
 
 val Context.perfil by preferencesDataStore("profile")
 
-suspend fun Context.editBitmapPerfil(context : Context
-                                     ,value:String,
+suspend fun Context.editBitmapPerfil(context : Context,value:String,
                                      bitmap: Bitmap):String{
 
-        var foto = File(context.filesDir,value)
+        var foto = File(context.filesDir,"$value.jpg")
     FileOutputStream(foto).use {
         outputStream ->
             bitmap.compress(
@@ -101,14 +100,24 @@ fun user() {
             bitmap: Bitmap?->
         if(bitmap != null){
             bitmap_copy = bitmap
-        }
+            scope.launch {
+                val path = context.editBitmapPerfil(context,texto,bitmap)
+                context.editPerfil(texto,path)
+
+            }
+           }
     }
     var permiso_launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()){
         granted ->
         if(granted){
+            if(texto != "" && texto != "usuario"){
             take_picture_launcher.launch(null)
             focusable = false
+
+
+
+            }
 
              }
 
@@ -153,6 +162,7 @@ fun user() {
         .background(Color(0xFF353B50))
         .border(4.dp,color = if(!color_user)Color(0xFF55EFC4) else Color.DarkGray,CircleShape)
         .clickable(onClick = {
+
             color_user = true
             permiso_launcher.launch(permiso)
 
