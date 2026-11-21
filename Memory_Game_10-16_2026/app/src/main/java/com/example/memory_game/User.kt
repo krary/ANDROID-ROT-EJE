@@ -154,9 +154,14 @@ fun user() {
 
             verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally){
-
-
-    Box(modifier = Modifier
+        Box(modifier = Modifier
+            .size(90.dp)
+            .clip(CircleShape)
+            .background(Color(0xFF353B50))
+            .border(4.dp,color = if(!color_user)Color(0xFF55EFC4) else Color.DarkGray,CircleShape)
+            .clickable(onClick = {}))
+Spacer(modifier = Modifier.height(34.dp))
+                Box(modifier = Modifier
         .size(90.dp)
         .clip(CircleShape)
         .background(Color(0xFF353B50))
