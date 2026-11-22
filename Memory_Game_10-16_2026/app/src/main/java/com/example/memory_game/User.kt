@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -86,6 +87,7 @@ suspend fun Context.editPerfil(value:String,path_foto: String){
 
 @Composable
 fun user() {
+    var number_circle by remember{mutableStateOf(0)}
     var num_caracteres by remember{mutableStateOf(false)}
     var texto by remember{mutableStateOf("usuario")}
     var focusable by remember{mutableStateOf(true)}
@@ -154,20 +156,29 @@ fun user() {
 
             verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally){
-        Box(modifier = Modifier
-            .size(90.dp)
-            .clip(CircleShape)
-            .background(Color(0xFF353B50))
-            .border(4.dp,color = if(!color_user)Color(0xFF55EFC4) else Color.DarkGray,CircleShape)
-            .clickable(onClick = {}))
-Spacer(modifier = Modifier.height(34.dp))
+
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items (number_circle){
+           if(number_circle > 0 ){
+                Box(modifier = Modifier
+                    .size(90.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFF353B50))
+                    .border(4.dp,color = if(!color_user)Color(0xFF55EFC4) else Color.DarkGray,CircleShape)
+                    .clickable(onClick = {}))
+            }
+            }
+        }
+
+
+Spacer(modifier = Modifier.height(234.dp))
                 Box(modifier = Modifier
         .size(90.dp)
         .clip(CircleShape)
         .background(Color(0xFF353B50))
         .border(4.dp,color = if(!color_user)Color(0xFF55EFC4) else Color.DarkGray,CircleShape)
         .clickable(onClick = {
-
+            number_circle ++
             color_user = true
             permiso_launcher.launch(permiso)
 
