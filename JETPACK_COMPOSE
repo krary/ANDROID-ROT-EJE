@@ -1,0 +1,476 @@
+<index/>
+_________________________________________________________
+Column horizontalAlignment     verticalArrangement      :
+Row    horizontalArrangement   verticalAlignmnet        :
+---------------------------------------------------------
+
+Box 
+---------------------------------------------------------
+contentAlignment                                        :
+---------------------------------------------------------
+
+
+NOTA DOS OBJETOS DENTRO DE UN BOX PUEDEN OCUPAR LAS MISMA DIMENCION
+ES DECIR 
+
+COLUMN _---------_ COLOCA LOS OBJETOS UNO DEBAJO DE EL OTRO
+ROW    _---------_ COLOCA LOS OBJETOS UNO AL LADO DE EL OTRO
+BOX    _---------_ SUPERPONE LOS OBJETOS
+
+
+<index/>verticalArrangement:
+*******************
+ES UNA PROPIEDAD SOLAMENTE DENTRO DE LOS COLUMN Y LOS ROW SIRVE PARA:
+    UBICAR LOS ELEMENTOS A LO ALTO DE LA PANTALLA EJEMPLO :
+
+    verticalArrangement = Arrangement.Center             --> LOS UBICA EN EL CENTRO DE LO ALTO
+    verticalArrangement = Arrangement.spacedBy(12.dp)    --> CREA UN ESPACIO ENTRE ELLOS
+    verticalArrangement = Arrangement.BOTTOM             --> LOS UBICA ABAJO DE EL TODO
+    verticalArrangement = Arrangement.Top                --> LOS UBICA ARRIBA DE EL TODO
+    
+    
+
+
+<index/>horizontalAlignment:
+*******************
+ES UNA PROPIEDAD SOLAMENTE DENTRO DE LOS COLUMN Y LOS ROW SIRVE PARA:
+    UBICAR LOS ELEMENTOS A LO LARGO DE LA PANTALLA EJEMPLO :
+
+    horizontalAlignment = Alignment.CenterHorizontally             --> LOS UBICA EN EL CENTRO DE LO LARGO
+    horizontalAlignment = Alignment.Start                          --> LOS UBICA EN EL PRINCIPIO A LO LARGO
+    horizontalAlignment = Alignment.End                            --> LOS UBICA EN EL FINAL A LO LARGO
+    
+
+<index/>.clip(CircleShape)
+*************************
+CLIP ES UNA PROPIEDAD DE Modifier SU OBJETIVO ES DAR FORMA Y DISEÑO A QUIEN LO POSEE ES DECIR
+E.J
+
+Box(modifier = Modifier
+	.clip(CircleShape))
+	.size(90.dp)
+	
+
+<index/>.border
+******
+ES UNA PROPIEDAD DE MODIFIER SU OBJETIVO ES DAR BORDE PERSONALIZADO AL OBJETO QUE LO POSEE
+E.J
+Box(modifier = Modifier
+	.border(4.dp,Color.Cyan))
+
+
+
+
+
+    
+<index/>AnimatedVisibility
+******************
+ANIMATED VISIBILITY ES UNA PROPIEDAD LA CUAL PODEMOS ASIGNAR A CUALQUIER OBJETO QUE PINTE NUESTRO JETPACK COMPOSE ES DECIR
+ACEPTA UN BOOLEANO POR PARAMETRO Y DENTRO DESARROLLA UN LAMBDA E.J
+
+var valor_boolean by remember{mutableStateOf(false)}
+
+AnimatedVisibility(
+		valor_boolean = valor_boolean,
+		enter = slideInHorizontally() + fadeIn(),
+		exit = slideOutHorizontally() + fadeOut()
+
+
+){
+	Text("hello world",color = Color.White,fontSize = 45.dp,Modifier.clickable(onClick = {valor_boolean = !valor_boolean}))
+}
+AnimatedVisibility(
+           visible = expanded,
+           enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
+           exit = shrinkHorizontally (shrinkTowards = Alignment.Start)+ fadeOut()
+       ) {
+       		Text("hello world",color = Color.White,fontSize = 45.dp,Modifier.clickable(onClick = {valor_boolean = !valor_boolean}))
+
+       }
+
+
+
+
+
+<index/>IconButton
+*********
+IMPORTANDO LA LIBRERIA NECESARIA PODEMOS POR EJMPLO MOSTRA ICONOS QUE EL SISTEMA CREA POR NOSOTROS EJEMPLO
+
+IconButton(
+	visibility = !visibility,
+	onClick = {},
+	modifier = Modifier.size(64.dp))
+
+	{
+	Icon(
+		imageVector = Icons.Filled.Menu,
+		contentDescription = "Description",
+		tint = Color.White,
+		modifier = Modifier.size(40.dp)
+	)
+}
+
+
+
+<index/>preferencesDataStore
+********************
+PREFERENCESDATASTORE SE USA PARA CREAR DATOS PERSISTENTES DENTRO DE NUESTO TELEFONO PARA ELLOS SE MODIFICA UN ARCHIVO DENTRO DE 
+EL EPACIO DE LA APK CON LOS DATOS NECESARIOS POR EJEMPLO 
+
+
+1[+] val Context.my_name by preferencesDataStore(name = "user_preferences")
+
+ANDROID AL EJECUTAR ESTA LINEA CREARA UN UN ARCHIVO EN EL DIRECTORIO PRIVADO DE LA APP CON EL NOMBRE DE :
+	user_preferences.preferences_pb
+
+
+
+2[+] val USER_NAME_KEY = stringPreferencesKey("user_name")
+
+ENTONES LA LINEA ANTERIOR GUARDA O ESCRIBE UNA VARIABLE DE TIPO STRING DENTRO DE LA LIBREATA QUE TIENE UN IDENTIFICADOR UNICO
+ESTE IDENTIFICADOR EN ESTE CASO ES "user_name" ENTONCES TENEMOS QUE EN NUESTRO CASO DENTRO DE user_preferences.preferences_pb
+EXISTE EL CAMPO user_name
+
+
+ENTONCES my_name ----> NOMBRE DE LA BASE DE DATOS
+USER_NAME_KEY    ----> NOMBRE DE EL CAMPO STRING ETC QUE CREAMOS DENTRO DE NUESTRA BASE DE DATOS
+
+
+
+3[+] suspend fun(context:Context,name:String){
+	context.my_name.edit{
+		preferences->
+		 		preferences[USER_NAME_KEY] = name
+	}
+}
+LA ANTERIOR FUNCION SUSPEND SE USA PARA ACTUALIZAR CODIGO DENTRO DE NUESTRA BASE DE DATOS
+
+4[+] val userflow:State<String> = context.my_name.data.map{
+	preferences ->
+			preferences[USER_NAME_KEY] ?: "USER_NAME"
+
+			}.collectAsState(initial = "Cargando")
+
+
+
+NOTA :
+ANIMATED VISIBILITY OPERAMOS SOBRE EL PERO ES UNA CAPA DE COMPOSICION QUE TRABJA DIRECTAMENTE CON LAS VARIABLES
+DE ESTADO Y LO CUBRE TODO 
+
+
+
+
+<index/>Image
+*****
+CON ESTA CLASE PODEMOS PONER NUESTRA FOTO COMO ELEMENTOS COMPOSABLE ES DECIR 
+COPIAMOS NUESTRA FOTO EN LA CARPETA drawble Y LUEGO:
+
+Box(modifier = Modifier.fillMaxSize()){
+	  Image(
+	  	painter = painterResource(id = R.drawble.nuestraimage.jpg), //SI TENEMOS LA IMAGEN COMO BITMAP SUSTITUIMOS ESTA LINEA POR :bitmap = my_bitmap!!.asImageBitmap()
+	  	contentDescription = null,
+	  	modifier = Modifier.fillMaxSize(),  
+	  	contentScale = ContentScale.Crop   //LA IMAGEN SE ADAPTA AL CONTENEDOR PADRE
+	  )
+}
+
+
+
+
+<index/>Animatable
+**********
+ES UNA CLASE DENTRO DE EL JETPACK COMPOSE QUE PERMITE CREAR Y CONTROLAR ANIMACIONES FLUIDAS
+SIRVE PARA ANIMAR UN VALOR DESDE SU ESTADO INICIAL HASTA SU ESTADO FINAL HACIENDO QUE LA TANSICION 
+SE FLUIDA Y SUAVE
+
+º animateTo() es la función que ejecuta la animación.
+
+º targetValue es el valor al que queremos llegar.
+
+º Offset(200f, 300f) es la posición final.
+
+º animationSpec define cómo se realiza la animación.
+
+
+
+E.J
+val inicio_scale = remember{Animatable(0f)}
+val alpha = remember{Animatable(2f)}
+LaunchedEffect(Unit){
+	inicio_scale.animatedTo(
+		targetValue = 2f,               //HASTA DONDE VA HA CRECER
+		animationSpec = tween(1000))    //TIEMPO DE TRANSICION ES DECIR TIEMPO DE LA ANIMACION
+	alpah.animatedTo(
+		targetValue = 0f,
+		animatedSpec = spring(
+		                    dampingRatio = Spring.DampingRatioMediumBouncy,
+		                    stiffness = Spring.StiffnessLow)
+		
+	)
+
+	}
+
+LUEGO CONECTAMOS CON LOS VALORES DE EL OFFSET QUE TIENE POR DEFECTO NUESRO init_scale
+Text("hello world",fontSize = 10.sp,modifier = Modifier
+			.graphicsLayer{
+				scaleX = init_scale.value
+				scaleY = init_scale.value
+				this.alpha = alpha.value
+			})
+LAS LETRAS SE AGRANDAN Y SE ACHICAN
+
+
+
+<index/>ActivityResultContracts.TakePicturePreview
+******************************************
+
+ActivityResultContracts: DEFINE QUE ACCIONES QUIERES REALIZAR Y QUE RESULTADOS QUIERES RECIBIR
+ActivityResultLauncher: PERMITE EJECUTAR ESA ACCION MEDIANTE launch()
+
+E.J
+ABRIMOS EL AndroidManifest.xml Y AGREGAMOS LA LINEA DE 
+<user-permission android:name="android.permission.CAMERA"
+
+val launcher = rememberLauncherForActivityResult(
+	contract = ActivityResultContracts.RequestPermission(){
+		granted ->
+			if(granted){Log.g("Permiso garantizado")}
+			else{Log.g("Permiso no garantizado")}
+	})
+
+	Button(manifest = Manifest
+					.clickable(onClick = { launcher.launch(Manifest.permission.CAMERA)}))
+
+
+
+
+<index/>ContextCompat.checkSelfPermission
+*********************************
+ESTA FUNCION NOS PERMITE CHECKEAR LOS PERMISOS QUE TIENE EL USURIO SI ESTAN GARANTIZADOS ES DECIR:
+var launcher = rememberLauncherForActivityResult(
+	contract = ActivityResultContracts.RequestPermission(){
+		granted ->
+			//....
+	}
+)
+var context = LocalContext.current
+var permisoCamara = android.Manifest.permission.CAMERA
+val permiso = ContextCompat.checkSelfPermission(
+	context,
+	permisoCamara)==PackageManager.PERMISSION_GRANTED	
+	
+if(!permiso){
+	launcher.launch(permisoCamara)
+}
+
+
+
+
+
+
+
+
+<index/>ActivityCompat.shouldShowRequestPermissionRationale
+***************************************************
+
+ESTA FUNCION NOS PERMITE POR EJEMPLO SABER SI UN RUQUEST DE PERMISO HA SIDO BLOQUEADO Y ANDROID NO
+VOLVERA A SOLICITARLO EN TAL CASO POR EJEMPLO TENDRIAMOS QUE ABRIR LA CONFIGURACION DE EL SISTEMA 
+PARA CONCEDER LOS PERMISOS NECESARIOS 
+E.J
+val context = LocalContext.current
+val permiso = android.Manifest.permission.CAMERA
+val activity = context as Activity
+var launcher = rememberLauncherForActivityResult(
+	contract = ActivityResultContracts.RequestPermission{
+		granted ->
+			if(!granted) {
+				val check = ActivityCompat.shouldShowRequestPermissionRationale(
+					activity,
+					permiso)
+
+				if(!check){
+					var intent = Intent(
+						Settings.ACTION_APPLICATION_SETTINGS,
+						Uri.formParts("package",context.packageName,null)
+					)
+					context.startActivity(intent)
+				}
+					
+			}
+	}
+)
+
+
+
+<index/>ActivityResultContract.TakePricturePreview()
+********************************************
+
+ESTO NOS PERMITA ABRIR LA CAMARA DESDE UN LAUNCHER ES DECIR 
+val my_bitmap by remember{mutableStateOf<Bitmap?>(null)}
+val launcher = rememberLauncherForActivityResult(
+	contract = ActivityResultContracts.TakePicturePreview()){
+		bitmap: Bitmap ?->
+		  if(bitmap != null){
+		  	my_bitmap = bitmap
+		  }
+	}
+
+
+
+<index/>context.filesDir
+************************
+ESTO NOS PERMITE ACCEDER AL ALMACENAMIENTO DE NUESTRA APK QUE ESTA SUMAMENTE ESCONDIDO O GUARDAD ES DECIR
+ESTO NOS DEVULVE LA RUTA 
+E.J
+import androidx.content.Context
+import androidx.compose.ui.platfrom.LocalContext
+import java.io.File
+
+val context = LocalContext.current
+val path :File = context.filesDir 
+
+vale name_file = File(path,"my_file.txt")
+name_file.writeText("Hola esto solo es un archivo que tiene guardad informacion importante")
+
+
+
+<index/>bitmap.compress
+**********************
+
+BITAMP COMPRESS NOS PERMITE COMPRIMIR DATOS QUE TENEMOS EN LA RAM PARA ESCRIBIRLO EN UN ARCHIVO FISICO
+E.J 
+import androidx.content.Context
+import androidx.compose.ui.platform.LocalContext
+import java.io.File
+import java.io.FileOutputStreamsuspend fun savePhoto(
+    context: Context,
+    bitmap: Bitmap
+): String {
+
+    val file = File(context.filesDir, "profile_photo.jpg")
+
+    FileOutputStream(file).use { output ->
+        bitmap.compress(
+            Bitmap.CompressFormat.JPEG,
+            85,
+            output
+        )
+    }
+
+    return file.absolutePath
+}
+
+val my_bitmap = remember(mutableStateOf<Bitmap?>())
+
+val launcher = rememberLauncherForActivityResult(
+	contract = ActivityResultContracts.TakePicturePreview()){
+		bitmap:Bitmap? ->
+		 if(bitmap != null){
+		 	my_bitmap = bitmap
+		 }
+	}
+
+
+
+val context = LocalContext.current
+val path: File = context.filesDir()
+
+var file = File(path,"name_file.jpg")
+
+FileOutputStream(file).use{
+	output->
+	bitmap.compress(
+		Bitmap.CompressFormat.JPEG,
+		85,
+		output)
+}
+
+<index/>preferencesDataStore DINAMICO
+*************************************
+
+EN LOS DATOS PERSISTENES DINAMICOS NO DEFINIMOS EL CAMPO DE ENTRADA SI NO QUE DEJAMOS QUE EL USUARIO LO HAGA DE MANERA DINAMICA ES DECIR:
+
+
+val Context.my_database by preferencesDataStore("user")
+
+suspend fun Context.edit_value(name_field:String,value: String){
+	my_database.edit{
+		preferences->
+			preferences[stringPreferences(name_filed)] = value
+	}
+}
+PARA ACCEDER A LOS VALORES DENTRO DE NUESTRA BASE DE DATOS DINAMICO TENEMOS QUE HACERLO DESDE UN COURUTINE ES DECIR
+LauncherEffect(context){
+	context.my_database.data.collect{
+		preferences ->
+			val key = preferences.asMap().keys
+			for(k in key){
+				Log.d(tag,"Key :: $k:")
+			}
+	}
+}
+
+
+
+
+
+<index/>BitmapFactory.decodeFile
+
+USAMOS LA CLASE BITMAP PARA PRECESITAMENTE RECONSTITUIR EL FORMATO BITMAP COMO FOTO ES DECIR:
+SI TENEMOS ALGO COMO :
+
+val bitmap_variable by remember{mutableStateOf<Bitmap?>(null)}
+val path by remember{mutableStateOf<File>(null)}
+
+
+val launcher by rememberLauncherForActivityResult(
+	contracts = ActivityResultContract.TakePicturePreview()){
+      bitmap: Bitmap ->
+      	if(bitmap =! null){
+      		bitmap_variable = bitmap}
+
+if(bitmap_vairable !=  null){
+	val file = File(context.filesDir,"namefile.jpg")
+
+    FileOutputStream(file).use{
+    	outputStream ->
+    			bitmap.compress(
+    				Bitmap.CompressFormat.JPG,
+    				85,
+    				outputStream)
+       path = file.absolutePath()        
+    			}}
+
+
+
+
+ENTONCES PARA REVERTIR ESTE PRECESO USAMOS 
+
+if(path != null){
+	val image_bitmap =	BitmapFactory.decodeFile(path)?.asImageBitmap()
+}
+LISTO AHORA PODEMOS MOSTRAR NUESTRA IMAGEN BITAMP CON:
+
+
+
+Image(
+	bitmap = image_bitmap,
+	contentDescription = "Image Bitmap",
+    contentScale = ContentScale.Crop,
+    modifier = Modifier.fillMaxSize())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
