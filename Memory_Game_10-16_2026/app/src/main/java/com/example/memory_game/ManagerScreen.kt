@@ -83,9 +83,7 @@
     val LEVEL_KEY = intPreferencesKey("level_user")
     val ACCES_DIRECT_KEY = intPreferencesKey("access_direct")
 
-    val USUARIO_1 = stringPreferencesKey("usuario_1")
-    val USUARIO_2 = stringPreferencesKey("usuario_2")
-    val USUARIO_3 = stringPreferencesKey("usuario_3")
+
     suspend fun bitmap_usuario(context:Context,bitmap: Bitmap,identificacion: Int):String{
         val file = File(context.filesDir,"usuario_$identificacion.jpg")
         FileOutputStream(file).use {
@@ -95,14 +93,6 @@
                    85,
                    outputStream) }
         return file.absolutePath }
-    suspend fun edit_value_usuario(context: Context,foto: String, usuario: Int){
-        context.my_database.edit {
-            preferences ->
-               when(usuario){
-                   1 -> preferences[USUARIO_1] = foto
-                   2 -> preferences[USUARIO_2] = foto
-                   3 -> preferences[USUARIO_3] = foto
-               } } }
 
 
 

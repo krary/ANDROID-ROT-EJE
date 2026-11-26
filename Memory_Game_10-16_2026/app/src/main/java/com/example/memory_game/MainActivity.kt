@@ -31,6 +31,6 @@ class MainActivity : ComponentActivity() {
         //MainApp()
         //my_function()
         //LevelUpRewardScreen(Clickkk = {})
-user()
+        user()
         }
     }}
