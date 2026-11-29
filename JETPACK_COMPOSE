@@ -461,16 +461,35 @@ Image(
 
 
 
+<index/>OutlinedTextField
+*************************
+NOS PERMITE CREAR UN CAMPO DONDE EL USUARIO PUEDE INTRODUCIR TEXTO INTERACTIVAMENTE MUY PARECIDO A EDITTEXT
+Y PODEMOS DECIDIR A LA MISMA VEZ SU DISEÑO ES DECIR:
+
+var texto by remember{mutableStateOf("text to show")}
+var focusable by remember{mutableStateOf(true)}
 
 
+OutlinedTextField(
+	value = texto,
+	onValueChange = {
+		condicion que queremos que se cumpla relacionado con la naturaleza de el texto es decir con value = texto },
+	singleLine = true,
+	textStyle = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp,color = Color.White,textAlign = TextAlign.Center),
+	colors = OutlinedTextFieldDefaults.colors(
+		focusedContainerColor = Color.DarkGray,
+		unfocusedContainerColor = Color.DarkGray,
+		focusedBorderColor = Color(0xFF55FEC4),
+		unfocusedBorderColor = Color(0xFF55FEC4),
+		cursorColor = Color(0xFF55FEC4)),
 
+	modifier = Modifier
+		.size(width = 120.dp,height= 54.dp)
+		.background(Color.DarkGray)
+		.Clip(RoundedCornerShape(32.dp)),
 
-
-
-
-
-
-
-
+	enabled = focusable
 
 	
+)
+

@@ -68,6 +68,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import kotlin.collections.filter
@@ -117,7 +118,7 @@ suspend fun Context.editPerfil(value:String,path_foto: String){
 
 @Composable
 fun user() {
-
+    var numero_toast by remember{mutableStateOf(0)}
     var num_caracteres by remember{mutableStateOf(false)}
     var texto by remember{mutableStateOf("perfil")}
     var focusable by remember{mutableStateOf(true)}
@@ -175,6 +176,8 @@ fun user() {
                 context.editPerfil(texto,path)
 
             }
+            texto = "perfil"
+            focusable = true
            }
     }
     var permiso_launcher = rememberLauncherForActivityResult(
@@ -282,6 +285,11 @@ Spacer(modifier = Modifier.height(234.dp))
                 scope.launch {
                     edit_num_perfil(context,numero_perfil +1)
                 } }
+            else{
+                if(numero_toast < 3){
+                    numero_toast ++
+                Toast.makeText(context,"Escibe tu nombre de usuario primero",Toast.LENGTH_SHORT).show()
+            }}
             color_user = true
             permiso_launcher.launch(permiso)
 
@@ -306,7 +314,9 @@ Spacer(modifier = Modifier.height(234.dp))
 
             value = texto,
             onValueChange = {
+
                 new_text ->
+
                 if(new_text.length <= 8){
                     texto = new_text
                 }
@@ -332,6 +342,11 @@ Spacer(modifier = Modifier.height(234.dp))
                 .size(width = 120.dp, height = 54.dp)
                 .background(Color.DarkGray)
                .clip(shape=RoundedCornerShape(32.dp))
+                .onFocusChanged{focusState ->
+                    if(focusState.isFocused){
+                        texto = ""
+                    }
+                }
             ,
             enabled = focusable
 
