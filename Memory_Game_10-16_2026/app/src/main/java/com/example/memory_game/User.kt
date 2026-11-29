@@ -172,8 +172,8 @@ fun user() {
             bitmap_copy = bitmap
             scope.launch {
 
-                val path = context.editBitmapPerfil(context,texto,bitmap)
-                context.editPerfil(texto,path)
+                //val path = context.editBitmapPerfil(context,texto,bitmap)
+                //context.editPerfil(texto,path)
 
             }
             texto = "perfil"
@@ -223,7 +223,7 @@ fun user() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.DarkGray),
+            .background(Color(0xFF171923)),
 
             verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally){
@@ -331,8 +331,8 @@ Spacer(modifier = Modifier.height(234.dp))
                 textAlign = TextAlign.Center
             ),
             colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = Color.DarkGray,
-                unfocusedContainerColor = Color.DarkGray,
+                focusedContainerColor = Color(0xFF171923),
+                unfocusedContainerColor = Color(0xFF171923),
                 focusedBorderColor = Color(0xFF55EFC4),
                 unfocusedBorderColor = Color(0xFF55EFC4),//Color.LightGray,
                 cursorColor = Color(0xFF55EFC4)
@@ -340,7 +340,7 @@ Spacer(modifier = Modifier.height(234.dp))
 
             modifier = Modifier
                 .size(width = 120.dp, height = 54.dp)
-                .background(Color.DarkGray)
+                .background(Color(0xFF171923))
                .clip(shape=RoundedCornerShape(32.dp))
                 .onFocusChanged{focusState ->
                     if(focusState.isFocused){

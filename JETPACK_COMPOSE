@@ -56,7 +56,7 @@ Box(modifier = Modifier
 ES UNA PROPIEDAD DE MODIFIER SU OBJETIVO ES DAR BORDE PERSONALIZADO AL OBJETO QUE LO POSEE
 E.J
 Box(modifier = Modifier
-	.border(4.dp,Color.Cyan))
+	.border(4.dp,Color.Cyan, CircleShape))
 
 
 
@@ -508,4 +508,23 @@ AQUI ESTAN ALGUNOS COLORES EN FORMATO RGB O SUVALOR HEXADECIMIAL QUE PUEDEN RESU
 
 Color(0xFF171923)  //ES COMO UN DARK GRAY PERO AUN MAS OSCURO
 Color(0xFF55EFC8)  //ES COMO UN VERDE MOSTAZA
+
+
+
+<index/> .onFocusChanged
+************************
+ESTO ES UNA PROPIEDAD DE MODIFER QUE NOS PERMITE SABER SI UN ELEMENTO HA SIDO SELECCIONADO ES DECIR 
+
+modifier = Modifier
+		.onFocusChanged{
+			focusState ->
+			if(focusState.isFocused){
+				do something ...
+			}
+		}
+
+
+
+
+
 
