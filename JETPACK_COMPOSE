@@ -518,13 +518,25 @@ ESTO ES UNA PROPIEDAD DE MODIFER QUE NOS PERMITE SABER SI UN ELEMENTO HA SIDO SE
 modifier = Modifier
 		.onFocusChanged{
 			focusState ->
-			if(focusState.isFocused){
+			if(focusState.isFocused){ 
 				do something ...
 			}
 		}
 
 
+<index/> .isNotBlank()
+**********************
 
+ES UNA PROPIEDAD QUE NOS PERMITE SABER POR EJEMPLO SI UN OBJETO O BASE DE DATOS NO ESTA VACIA 
+E.J
+val context = LocalContext.current
 
+var datos by context.my_basedata.data.map{
+	preferences ->
+		preferences[USER_KEY] ?: valor
+}.collectAsState(initial = 0)
 
+if(datos.isNotBlank()){
+	do something
+}
 

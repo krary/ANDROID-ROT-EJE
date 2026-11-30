@@ -80,6 +80,16 @@ private const val tag = "print"
 
 val Context.perfil by preferencesDataStore("profile")
 val NUM_PERFIL = intPreferencesKey("num_perfil")
+val FOTOS_BITMAP = stringPreferencesKey("fotos_bitmap")
+val NOMBRE_PERFIL = stringPreferencesKey("name_perfil")
+
+
+suspend fun nombre_perfilEdit(context: Context,nombre: String){
+    context.perfil.edit {
+        preferences ->
+            preferences[NOMBRE_PERFIL] = nombre
+    }
+}
 
 suspend fun edit_num_perfil(context: Context,value: Int){
     context.perfil.edit {
@@ -93,10 +103,9 @@ suspend fun clearPerfil(context: Context){
         preferences.clear()
     }
 }
-suspend fun Context.editBitmapPerfil(context : Context,value:String,
-                                     bitmap: Bitmap):String{
+suspend fun editBitmapPerfil(context : Context,bitmap: Bitmap):String{
 
-        var foto = File(context.filesDir,"$value.jpg")
+        var foto = File(context.filesDir,"foto_perfil.jpg")
     FileOutputStream(foto).use {
         outputStream ->
             bitmap.compress(
@@ -107,10 +116,10 @@ suspend fun Context.editBitmapPerfil(context : Context,value:String,
     }
     return foto.absolutePath
 }
-suspend fun Context.editPerfil(value:String,path_foto: String){
-     perfil.edit {
+suspend fun editPerfil(context: Context,path_foto: String){
+     context.perfil.edit {
          preferences ->
-         preferences[stringPreferencesKey(value)] = path_foto
+         preferences[FOTOS_BITMAP] = path_foto
      }
 }
 
@@ -124,47 +133,28 @@ fun user() {
     var focusable by remember{mutableStateOf(true)}
     var color_user by remember{mutableStateOf(false)}
     var context = LocalContext.current
-
-    val perfiles by remember(context){
-        context.perfil.data.map {
-            preferences ->
-            preferences.asMap()
-                .filter{(key,value) ->key.name != NUM_PERFIL.name && value is String  }
-                .map{(key,value) ->
-                    Perfiles(
-                        nombre = key.name,
-                        rutaFoto = value as String
-                    )
-                }
-                .take(4)
-        }
-    }.collectAsState(initial = emptyList())
-
-
-
-    LaunchedEffect(context){
-        context.perfil.data.collect{
-            preferences ->
-            for((key,value) in preferences.asMap()){
-
-                   Log.d(tag,"Clave: $key.name Value: $value")
-
-        }
-        }
-    }
-
-
-
-
-
     var activity = context as Activity
     var scope = rememberCoroutineScope()
+    var bitmap_copy by remember { mutableStateOf<Bitmap?>(null) }
     var permiso = android.Manifest.permission.CAMERA
+
+    val perfiles by context.perfil.data.map {
+        preferences ->
+        preferences[FOTOS_BITMAP] ?: ""
+    }.collectAsState(initial = "perfil")
+
+    val nombre_perfil by context.perfil.data.map {
+            preferences ->
+        preferences[NOMBRE_PERFIL] ?: texto
+    }.collectAsState(initial = "NOMBRE_perfil")
+
+
+
     val numero_perfil by context.perfil.data.map {
         preferences ->
         preferences[NUM_PERFIL] ?: 0
     }.collectAsState(initial = 0)
-    var bitmap_copy by remember { mutableStateOf<Bitmap?>(null) }
+
     val take_picture_launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview()) {
             bitmap: Bitmap?->
@@ -172,12 +162,12 @@ fun user() {
             bitmap_copy = bitmap
             scope.launch {
 
-                //val path = context.editBitmapPerfil(context,texto,bitmap)
-                //context.editPerfil(texto,path)
-
+                val path = editBitmapPerfil(context,bitmap)
+                editPerfil(context,path)
+                nombre_perfilEdit(context,texto)
             }
-            texto = "perfil"
-            focusable = true
+
+            focusable = false
            }
     }
     var permiso_launcher = rememberLauncherForActivityResult(
@@ -186,29 +176,16 @@ fun user() {
         if(granted){
             if(texto != "" && texto != "perfil"){
             take_picture_launcher.launch(null)
-            focusable = false
-
-
-
-            }
-
-             }
-
+            focusable = false } }
         else{
-
             val lock_permission = ActivityCompat.shouldShowRequestPermissionRationale(
                 activity,
-                permiso
-            )
+                permiso)
             if(!lock_permission){
                 var intent = Intent(
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.fromParts("package",context.packageName,null))
-                context.startActivity(intent)
-            }
-        }
-
-
+                context.startActivity(intent) } }
 
     }
 
@@ -232,47 +209,10 @@ Button(onClick = {scope.launch {
     bitmap_copy = null
     clearPerfil(context)
     edit_num_perfil(context,0)
-    focusable = true
-}}){
+    focusable = true }//AQUI TERMINA EL SCOPE.LAUNCH
+}){
     Text("Erase",color = Color.White, fontWeight = FontWeight.Bold)
-}
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-
-            items (perfiles,key = {it.nombre}){ perfil->
-           val my_bitmapIamge = remember (perfil.rutaFoto){
-               BitmapFactory.decodeFile(perfil.rutaFoto).asImageBitmap()
-           }
-Column(horizontalAlignment = Alignment.CenterHorizontally){
-    Box(modifier = Modifier
-        .size(90.dp)
-        .clip(CircleShape)
-        .background(Color(0xFF353B50))
-        .border(4.dp,color = Color(0xFF55EFC4),CircleShape)
-        .clickable(onClick = {
-
-        })
-    , contentAlignment = Alignment.Center){
-        Image(
-            bitmap = my_bitmapIamge,
-            contentDescription = "bitmap foto",
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize()
-        )
-
-    }
-
-    Spacer(Modifier.height(8.dp))
-    Text(text = perfil.nombre,fontSize = 12.sp,color = Color.White,fontWeight = FontWeight.Bold)
-
-}
-
-
-
-
-
-            }
-        }
-
+}//AQUI TERMINA EL BUTTON
 
 Spacer(modifier = Modifier.height(234.dp))
                 Box(modifier = Modifier
@@ -298,12 +238,23 @@ Spacer(modifier = Modifier.height(234.dp))
 
         ),
         contentAlignment = Alignment.Center){
-        Icon(
+        if(bitmap_copy != null){
+            val bitmap_copy_ = BitmapFactory.decodeFile(perfiles).asImageBitmap()
+            Image(
+
+                        bitmap = bitmap_copy_,
+                        contentDescription = "bitmap_foto",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
+        }
+        else{
+                    Icon(
             imageVector = Icons.Default.Add,
             contentDescription = "symbol",
             tint = Color.White,
             modifier = Modifier.size(40.dp)
-        )
+        )}
     }
         Spacer(Modifier.height(23.dp))
     /*    Text("Perfil",fontSize = 23.sp, fontWeight = FontWeight.Bold,
