@@ -127,9 +127,11 @@ suspend fun editPerfil(context: Context,path_foto: String){
 
 @Composable
 fun user() {
+    var separador by remember{mutableStateOf(234.dp)}
+    var wring by remember{mutableStateOf(false)}
     var numero_toast by remember{mutableStateOf(0)}
     var num_caracteres by remember{mutableStateOf(false)}
-    var texto by remember{mutableStateOf("perfil")}
+
     var focusable by remember{mutableStateOf(true)}
     var color_user by remember{mutableStateOf(false)}
     var context = LocalContext.current
@@ -137,7 +139,6 @@ fun user() {
     var scope = rememberCoroutineScope()
     var bitmap_copy by remember { mutableStateOf<Bitmap?>(null) }
     var permiso = android.Manifest.permission.CAMERA
-
     val perfiles by context.perfil.data.map {
         preferences ->
         preferences[FOTOS_BITMAP] ?: ""
@@ -145,16 +146,24 @@ fun user() {
 
     val nombre_perfil by context.perfil.data.map {
             preferences ->
-        preferences[NOMBRE_PERFIL] ?: texto
-    }.collectAsState(initial = "NOMBRE_perfil")
+        preferences[NOMBRE_PERFIL] ?: "perfil"
+    }.collectAsState(initial = "")
 
+
+        var texto by remember(nombre_perfil){mutableStateOf(
+            if(perfiles.isNotBlank()){
+                  nombre_perfil
+            }
+            else{
+                "Perfil"
+            }
+        )}
 
 
     val numero_perfil by context.perfil.data.map {
         preferences ->
         preferences[NUM_PERFIL] ?: 0
     }.collectAsState(initial = 0)
-
     val take_picture_launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview()) {
             bitmap: Bitmap?->
@@ -190,7 +199,16 @@ fun user() {
     }
 
 
-
+var imageBitmap by remember(perfiles){
+    mutableStateOf(
+        if(perfiles.isNotBlank() && File(perfiles).exists()){
+            BitmapFactory.decodeFile(perfiles)?.asImageBitmap()
+        }
+        else{
+            bitmap_copy?.asImageBitmap()
+        }
+    )
+}
 
 
 
@@ -214,7 +232,7 @@ Button(onClick = {scope.launch {
     Text("Erase",color = Color.White, fontWeight = FontWeight.Bold)
 }//AQUI TERMINA EL BUTTON
 
-Spacer(modifier = Modifier.height(234.dp))
+Spacer(modifier = Modifier.height(separador))
                 Box(modifier = Modifier
         .size(90.dp)
         .clip(CircleShape)
@@ -238,11 +256,10 @@ Spacer(modifier = Modifier.height(234.dp))
 
         ),
         contentAlignment = Alignment.Center){
-        if(bitmap_copy != null){
-            val bitmap_copy_ = BitmapFactory.decodeFile(perfiles).asImageBitmap()
+        if(imageBitmap != null){
             Image(
 
-                        bitmap = bitmap_copy_,
+                        bitmap = imageBitmap!!,
                         contentDescription = "bitmap_foto",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
@@ -297,6 +314,7 @@ Spacer(modifier = Modifier.height(234.dp))
                     if(focusState.isFocused){
                         texto = ""
                     }
+
                 }
             ,
             enabled = focusable
@@ -312,11 +330,15 @@ Spacer(modifier = Modifier.height(234.dp))
 
 
     scope.launch {
+
      if(color_user){
         delay(190)
         color_user = false}
 
     }
+
+
+
     if(num_caracteres) {
      LaunchedEffect(Unit){
          Toast.makeText(context, "kfkajlfa", Toast.LENGTH_SHORT).show()
