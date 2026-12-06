@@ -139,12 +139,12 @@ suspend fun editPerfil(context: Context,path_foto: String){
 
 
 @Composable
-fun Usuario() {
+fun Usuario(Click: () ->Unit) {
     var separador by remember{mutableStateOf(234.dp)}
     var wring by remember{mutableStateOf(false)}
     var numero_toast by remember{mutableStateOf(0)}
     var num_caracteres by remember{mutableStateOf(false)}
-    var expanded by remember{mutableStateOf(true)}
+    var expanded by remember{mutableStateOf(false)}
     var focusable by remember{mutableStateOf(true)}
     var color_user by remember{mutableStateOf(false)}
     var context = LocalContext.current
@@ -222,74 +222,6 @@ var imageBitmap by remember(perfiles){
         }
     )
 }
-
-//==================================================================
-    Row(modifier = Modifier
-        .padding(vertical = 60.dp)
-        , horizontalArrangement = Arrangement.Start,
-        verticalAlignment = Alignment.CenterVertically){
-        IconButton(
-            onClick = {expanded = !expanded},
-            Modifier.size(45.dp))
-        {
-            Icon(
-                imageVector = Icons.Filled.Menu,
-                tint = Color.White,
-                contentDescription = "Menu",
-                modifier = Modifier.size(35.dp))
-
-        }
-        AnimatedVisibility(
-            visible = expanded,
-            enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
-            exit = shrinkHorizontally (shrinkTowards = Alignment.Start) + fadeOut()
-        ){
-            Row(modifier = Modifier
-                .padding(vertical = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center){
-                IconButton(onClick = {expanded = !expanded },modifier = Modifier.size(48.dp)){
-                    Icon(
-                        imageVector = Icons.Filled.Score,
-                        contentDescription = "score",
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
-                //==========================================================
-                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
-                    Icon(
-                        imageVector = Icons.Filled.Person,
-                        contentDescription = "perfil",
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
-                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
-                    Icon(
-                        imageVector = Icons.Filled.Settings,
-                        contentDescription = "settings",
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
-                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
-                    Icon(
-                        imageVector = Icons.Filled.ArrowBackIosNew,
-                        contentDescription = "takeBack",
-                        tint = Color.White,
-                        modifier = Modifier.size(28.dp)
-                    )
-                }
-            }
-
-        }
-    }
-
-//==================================================================
-
-
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -308,7 +240,7 @@ Button(onClick = {scope.launch {
 }//AQUI TERMINA EL BUTTON
 
 Spacer(modifier = Modifier.height(separador))
-                Box(modifier = Modifier
+        Box(modifier = Modifier
         .size(90.dp)
         .clip(CircleShape)
         .background(Color(0xFF353B50))
@@ -398,6 +330,64 @@ Spacer(modifier = Modifier.height(separador))
 
 
     }//AQUI TERMINA EL COLUMN
+
+//==================================================================
+    Row(modifier = Modifier
+        .padding(vertical = 60.dp)
+        , horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically){
+        IconButton(
+            onClick = {expanded = !expanded},
+            Modifier.size(45.dp))
+        {
+            Icon(
+                imageVector = Icons.Filled.Menu,
+                tint = Color.White,
+                contentDescription = "Menu",
+                modifier = Modifier.size(35.dp))
+
+        }
+        AnimatedVisibility(
+            visible = expanded,
+            enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
+            exit = shrinkHorizontally (shrinkTowards = Alignment.Start) + fadeOut()
+        ){
+            Row(modifier = Modifier
+                .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center){
+                IconButton(onClick = {expanded = !expanded },modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.Score,
+                        contentDescription = "score",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                //==========================================================
+
+                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.Settings,
+                        contentDescription = "settings",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                IconButton(onClick = Click,modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.ArrowBackIosNew,
+                        contentDescription = "takeBack",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+            }
+
+        }
+    }
+
+//==================================================================
 
 
 

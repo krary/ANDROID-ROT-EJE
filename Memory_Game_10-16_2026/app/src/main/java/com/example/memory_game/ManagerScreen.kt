@@ -12,6 +12,7 @@
     import androidx.compose.animation.shrinkHorizontally
     import androidx.compose.animation.slideInHorizontally
     import androidx.compose.foundation.background
+    import androidx.compose.foundation.border
     import androidx.compose.foundation.clickable
     import androidx.compose.foundation.layout.Arrangement
     import androidx.compose.foundation.layout.Box
@@ -27,6 +28,7 @@
     import androidx.compose.foundation.layout.width
     import androidx.compose.foundation.lazy.grid.GridCells
     import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+    import androidx.compose.foundation.shape.CircleShape
     import androidx.compose.foundation.shape.RoundedCornerShape
     import androidx.compose.material.icons.Icons
     import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -118,7 +120,7 @@
             Screen.Start -> StartScreen(Click= {current_screen = Screen.Game})
             Screen.Game -> Levels(Perfil ={current_screen = Screen.Perfil}, {current_screen = Screen.Start}, onLevelSelected ={current_screen=Screen.Level_On})
             Screen.Level_On-> GameScreen (Click= {current_screen = Screen.Game}, Rewards = {} )
-            Screen.Perfil -> Usuario()
+            Screen.Perfil -> Usuario(Click = {current_screen = Screen.Game})
         }
     }
 
@@ -216,6 +218,7 @@
                 .padding(vertical = 60.dp)
                 , horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically){
+
                 IconButton(
                 onClick = {expanded = !expanded},
                 Modifier.size(45.dp))
@@ -272,7 +275,15 @@
                     }
 
                 }
-            }
+
+                Spacer(Modifier.width(280.dp))
+                Box(modifier = Modifier
+                    .size(40.dp)
+                    .background(Color(0xFF171923))
+                    .clip(shape = CircleShape)
+                    .border(3.dp,Color(0xFF55FEC4),CircleShape))
+
+            }//AQUI TERMINA EL ROW
             //==================================================================
 
         }//AQUI TERMINA EL BOX
