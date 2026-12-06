@@ -17,7 +17,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.memory_game.my_composable.GameScreen
 import com.example.memory_game.ui.theme.Memory_gameTheme
 
-import user
+import Usuario
 
 
 class MainActivity : ComponentActivity() {
@@ -28,9 +28,9 @@ class MainActivity : ComponentActivity() {
         setContent {
 
         //ShatterDemoScreen()
-        //MainApp()
+        MainApp()
         //my_function()
         //LevelUpRewardScreen(Clickkk = {})
-        user()
+        //user()
         }
     }}

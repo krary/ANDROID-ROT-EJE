@@ -1,6 +1,7 @@
     package com.example.memory_game
 
     import LevelUpRewardScreen
+    import Usuario
     import android.content.Context
     import android.graphics.Bitmap
     import android.graphics.Paint
@@ -76,7 +77,9 @@
         Start,
 
         Game,
-        Level_On
+        Level_On,
+        Perfil
+
 
     }
     val Context.my_database by preferencesDataStore("user_data")
@@ -113,8 +116,9 @@
         var current_screen by remember{mutableStateOf(Screen.Start)}
         when(current_screen){
             Screen.Start -> StartScreen(Click= {current_screen = Screen.Game})
-            Screen.Game -> Levels(Click = {current_screen = Screen.Start}, onLevelSelected ={current_screen=Screen.Level_On})
+            Screen.Game -> Levels(Perfil ={current_screen = Screen.Perfil}, {current_screen = Screen.Start}, onLevelSelected ={current_screen=Screen.Level_On})
             Screen.Level_On-> GameScreen (Click= {current_screen = Screen.Game}, Rewards = {} )
+            Screen.Perfil -> Usuario()
         }
     }
 
@@ -138,6 +142,7 @@
             } } }
     @Composable
     fun Levels(
+        Perfil:()->Unit,
         Click: () -> Unit,
         totalLevels:Int = 10,
         onLevelSelected: (Int) -> Unit){
@@ -239,7 +244,8 @@
                              modifier = Modifier.size(28.dp)
                          )
                         }
-                        IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
+                        //==========================================================
+                        IconButton(onClick = Perfil/*expanded = !expanded*/,modifier = Modifier.size(48.dp)){
                             Icon(
                                 imageVector = Icons.Filled.Person,
                                 contentDescription = "perfil",

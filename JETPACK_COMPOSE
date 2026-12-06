@@ -540,3 +540,39 @@ if(datos.isNotBlank()){
 	do something
 }
 
+
+<index/>MutableStateFlow
+*************************
+#PARA USAR EL VIEW MODEL TENEMOS QUE IMPORTAR LA LIBRERIA NECESARIA PARA ELLOS AGREGAMOS LAS SIGUIENTE LINEA EN EL ARCHIVO MODULE:builder.gradle
+
+implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
+
+
+MutableStateFlow ES UN FLUJO OBSERVABLE EN KOTLIN COROUTINES QUE NOTIFICA A LOS OBSERBADORES EL CAMBIO SOBRE DICHAS VARIABLES 	
+
+
+EJ
+data class Myclass(var saludo: String = "Hello world",contador:Int = 0)
+
+class my_UI: ViewModel(){
+   private var nombre = MutableStateFlow(Myclass())
+   val nombre_: StateFlow<Myclass> = nombre.asStateFlow()
+
+   fun reset(){
+   	nombre.value = Myclass() //RESETA TODOS LOS VALORES POR DEFECTO}
+
+   fun addValue(n:Int){
+   	nombre.update{it.copy(contador = it.contador + n)  }
+   }
+}
+
+@Composable
+fun saludo(viewModel: my_UI = viewModel()){
+	var texto by viewModel.nombre_.collectAsState()
+Text(texto.saludo,fontSize= 32.sp,fonWeight = FontWeight.Bold,color = Color.White)}
+Button(onClick={
+	viewModel.reset() //LLAMA A LA FUNCION PARA RESETEAR LOS VALORES
+	viewModel.update(n)
+})
+

@@ -64,9 +64,22 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileOutputStream
 import android.util.Log
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.filled.ArrowBackIosNew
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Score
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.asImageBitmap
@@ -126,12 +139,12 @@ suspend fun editPerfil(context: Context,path_foto: String){
 
 
 @Composable
-fun user() {
+fun Usuario() {
     var separador by remember{mutableStateOf(234.dp)}
     var wring by remember{mutableStateOf(false)}
     var numero_toast by remember{mutableStateOf(0)}
     var num_caracteres by remember{mutableStateOf(false)}
-
+    var expanded by remember{mutableStateOf(true)}
     var focusable by remember{mutableStateOf(true)}
     var color_user by remember{mutableStateOf(false)}
     var context = LocalContext.current
@@ -155,7 +168,7 @@ fun user() {
                   nombre_perfil
             }
             else{
-                "Perfil"
+                "perfil"
             }
         )}
 
@@ -210,8 +223,70 @@ var imageBitmap by remember(perfiles){
     )
 }
 
+//==================================================================
+    Row(modifier = Modifier
+        .padding(vertical = 60.dp)
+        , horizontalArrangement = Arrangement.Start,
+        verticalAlignment = Alignment.CenterVertically){
+        IconButton(
+            onClick = {expanded = !expanded},
+            Modifier.size(45.dp))
+        {
+            Icon(
+                imageVector = Icons.Filled.Menu,
+                tint = Color.White,
+                contentDescription = "Menu",
+                modifier = Modifier.size(35.dp))
 
+        }
+        AnimatedVisibility(
+            visible = expanded,
+            enter = expandHorizontally(expandFrom = Alignment.Start) + fadeIn(),
+            exit = shrinkHorizontally (shrinkTowards = Alignment.Start) + fadeOut()
+        ){
+            Row(modifier = Modifier
+                .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center){
+                IconButton(onClick = {expanded = !expanded },modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.Score,
+                        contentDescription = "score",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                //==========================================================
+                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.Person,
+                        contentDescription = "perfil",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.Settings,
+                        contentDescription = "settings",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+                IconButton(onClick = {expanded = !expanded},modifier = Modifier.size(48.dp)){
+                    Icon(
+                        imageVector = Icons.Filled.ArrowBackIosNew,
+                        contentDescription = "takeBack",
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
+                    )
+                }
+            }
 
+        }
+    }
+
+//==================================================================
 
 
 
