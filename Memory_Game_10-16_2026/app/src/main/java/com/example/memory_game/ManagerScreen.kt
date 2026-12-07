@@ -1,9 +1,11 @@
     package com.example.memory_game
 
+    import FOTOS_BITMAP
     import LevelUpRewardScreen
     import Usuario
     import android.content.Context
     import android.graphics.Bitmap
+    import android.graphics.BitmapFactory
     import android.graphics.Paint
     import androidx.compose.animation.AnimatedVisibility
     import androidx.compose.animation.expandHorizontally
@@ -11,6 +13,7 @@
     import androidx.compose.animation.fadeOut
     import androidx.compose.animation.shrinkHorizontally
     import androidx.compose.animation.slideInHorizontally
+    import androidx.compose.foundation.Image
     import androidx.compose.foundation.background
     import androidx.compose.foundation.border
     import androidx.compose.foundation.clickable
@@ -59,6 +62,8 @@
     import androidx.compose.ui.Modifier
     import androidx.compose.ui.draw.clip
     import androidx.compose.ui.graphics.Color
+    import androidx.compose.ui.graphics.asImageBitmap
+    import androidx.compose.ui.layout.ContentScale
     import androidx.compose.ui.layout.layout
     import androidx.compose.ui.platform.LocalContext
     import androidx.compose.ui.text.font.FontWeight
@@ -72,6 +77,7 @@
     import kotlinx.coroutines.delay
     import kotlinx.coroutines.flow.map
     import kotlinx.coroutines.launch
+    import perfil
     import java.io.File
     import java.io.FileOutputStream
 
@@ -161,6 +167,22 @@
                     preferences[LEVEL_KEY] ?: 1
         }.collectAsState(initial = 1)
 
+        val foto_perfil by context.perfil.data.map {
+            preferences->
+            preferences[FOTOS_BITMAP] ?: ""
+        }.collectAsState(initial = "")
+
+        var my_bitmap by remember{mutableStateOf<Bitmap?>(null)}
+
+        var imageBitmap by remember(foto_perfil){
+            mutableStateOf(if(foto_perfil.isNotBlank() && File(foto_perfil).exists()){
+                BitmapFactory.decodeFile(foto_perfil)?.asImageBitmap()
+            }else{
+                my_bitmap?.asImageBitmap()
+            }
+            )
+        }
+
         var expanded by remember{mutableStateOf(false)}
         Box(modifier =Modifier.fillMaxSize()){
 
@@ -169,8 +191,8 @@
         Column(modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFF171923))
-            .padding(vertical = 367.dp),
-
+            //.padding(vertical = 367.dp),
+            .padding(horizontal = 16.dp, vertical = 94.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally){
 
@@ -277,12 +299,24 @@
                 }
 
                 Spacer(Modifier.width(280.dp))
-                Box(modifier = Modifier
-                    .size(40.dp)
-                    .background(Color(0xFF171923))
-                    .clip(shape = CircleShape)
-                    .border(3.dp,Color(0xFF55FEC4),CircleShape))
 
+                if(imageBitmap != null) {
+                    Box(
+                        modifier = Modifier
+                            .size(40.dp)
+                            .background(Color(0xFF171923))
+                            .clip(shape = CircleShape)
+                            .border(3.dp, Color(0xFF55FEC4), CircleShape)
+                    ){
+                        Image(
+                            bitmap = imageBitmap!!,
+                            contentDescription = "perfil",
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize())
+
+
+                    }//AQUI TERMINA EL BOX
+                }
             }//AQUI TERMINA EL ROW
             //==================================================================
 

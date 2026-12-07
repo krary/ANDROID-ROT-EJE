@@ -1,7 +1,10 @@
 package com.example.memory_game.my_composable
 
+import FOTOS_BITMAP
 import LevelUpRewardScreen
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.SoundPool
 import android.widget.Toast
@@ -19,6 +22,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -77,6 +81,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
@@ -94,6 +100,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import mi_data
+import perfil
+import java.io.File
 import kotlin.random.Random
 data class Param(
     var x : Float,
@@ -112,6 +120,20 @@ fun GameScreen(Click:()->Unit,Rewards:() -> Unit){
 
     var erase by remember{mutableStateOf(false)}
     val context = LocalContext.current
+    var mybitmap by remember{mutableStateOf<Bitmap?>(null)}
+    val path by context.perfil.data.map{
+        preferences ->
+        preferences[FOTOS_BITMAP] ?: ""
+    }.collectAsState(initial = "")
+   var imageBitmap by remember(path){
+       mutableStateOf(if(path.isNotBlank() && File(path).exists()){
+           BitmapFactory.decodeFile(path)?.asImageBitmap()}
+         else{
+             mybitmap?.asImageBitmap()
+       }
+       )
+   }
+
     val unLockedLevel by context.mi_data.data.map {
         preferences ->
             preferences[LEVEL_KEY] ?:1
@@ -269,7 +291,7 @@ fun GameScreen(Click:()->Unit,Rewards:() -> Unit){
                                                         1f
                                                     )
                                                      state_scope = true
-                                                    if(level_up % 2 == 0){
+                                                    if(level_up >3 &&  level_up % 2 == 0){
 
                                                         var current_level = level_up/2
 
@@ -495,12 +517,23 @@ fun GameScreen(Click:()->Unit,Rewards:() -> Unit){
 
             }
             Spacer(Modifier.width(280.dp))
-            Box(modifier = Modifier
-                .size(40.dp)
-                .background(Color(0xFF171923))
-                .clip(shape = CircleShape)
-                .border(3.dp,Color(0xFF55FEC4),CircleShape))
+            if(imageBitmap != null) {
+                Box(
+                    modifier = Modifier
+                        .size(40.dp)
+                        .background(Color(0xFF171923))
+                        .clip(shape = CircleShape)
+                        .border(3.dp, Color(0xFF55FEC4), CircleShape)
+                ) {
+                    Image(
+                        bitmap = imageBitmap!!,
+                        contentDescription = "perfil",
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize()
+                    )
 
+                }//AQUI TERMINA EL BOX
+            }
         }//AQUI TERMINA EL ROW
         //==================================================================
 

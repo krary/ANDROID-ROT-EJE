@@ -576,3 +576,25 @@ Button(onClick={
 	viewModel.update(n)
 })
 
+
+
+
+
+<index/>TimeSource.Monotonic.markNow()
+***************************************
+NOS PERMITE MEDIR EL TIEMPO TRANSCURRIDO DESDE UN MOMENTO DADO 
+E.J
+
+val markTime = TimeSource.Monotonic.markNow()
+if(markTime.elapsedNow() >= 4.seconds){
+	do something
+	}
+
+
+
+
+
+
+
+
+
