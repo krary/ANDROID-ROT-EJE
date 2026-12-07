@@ -402,6 +402,12 @@ Spacer(modifier = Modifier.height(separador))
 
     }
 
+    LaunchedEffect(expanded) {
+        if (expanded) {
+            delay(3_000L)
+            expanded = false
+        }
+    }
 
 
     if(num_caracteres) {

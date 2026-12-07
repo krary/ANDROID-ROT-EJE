@@ -536,6 +536,12 @@ fun GameScreen(Click:()->Unit,Rewards:() -> Unit){
             }
         }//AQUI TERMINA EL ROW
         //==================================================================
+        LaunchedEffect(expanded) {
+            if (expanded) {
+                delay(3_000L)
+                expanded = false
+            }
+        }
 
         if(showReward && !state_scope){
             LevelUpRewardScreen(Clickkk = {})

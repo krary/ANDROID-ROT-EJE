@@ -80,6 +80,8 @@
     import perfil
     import java.io.File
     import java.io.FileOutputStream
+    import kotlin.time.Duration.Companion.seconds
+    import kotlin.time.TimeSource
 
     enum class Screen{
         Start,
@@ -321,6 +323,15 @@
             //==================================================================
 
         }//AQUI TERMINA EL BOX
+        LaunchedEffect(expanded) {
+            if (expanded) {
+                delay(3_000L)
+                expanded = false
+            }
+        }
+
+
+
         if(erase){
         LaunchedEffect(Unit){
             edit_value(context,1)
