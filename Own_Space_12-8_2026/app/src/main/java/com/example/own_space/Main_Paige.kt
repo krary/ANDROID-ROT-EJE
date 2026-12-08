@@ -7,17 +7,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,44 +43,36 @@ import com.example.own_space.R
 @Composable
 fun Main_Paige(){
 
-    Box(modifier = Modifier
-        .fillMaxSize()
-        .background(Color(0xFF171923))){
 
 
+   Column(modifier = Modifier
+       .fillMaxSize()
+       .background(Color(0xFF171923))
+       .verticalScroll(rememberScrollState())
+   ){
+     Custom_Cards(
+         onClick = {},
+         title="Temperatura",
+         category = "Medir",
+         description = "Parametros  Termicos y Estado de el Almacenamiento",
+         color = Color(0xFF71370E),
+         icon = Icons.Default.Thermostat)
+       Custom_Cards(
+           onClick = {},
+           title="App Flotante",
+           category = "accesiblilidad",
+           description = "Habilite el floating App para lecturas directas",
+           color = Color(0xFF71370E),
+           icon = Icons.Default.Accessibility)
 
-    Column(modifier = Modifier
-        .fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally){
-Box(modifier = Modifier
-    .fillMaxWidth()
-    .background(Color.White)
-    .height(120.dp)
-    .clip(RoundedCornerShape(12.dp))
-    .clickable{}){
+
+    Custom_Cards(
+        onClick = {},
+        title="Ultima acceso a configuracion",
+        category = "systema",
+        description = "Accede a las ultimas configuracions de el telefono",
+        color = Color(0xFF71370E),
+        icon = Icons.Default.Settings)
 
 }
-
-
-
-    }//AQUI TERMINA EL COLOUMN
-
-        Box(modifier = Modifier
-            .align(Alignment.TopStart)
-            .padding(vertical = 56.dp, horizontal = 12.dp)
-
-            .size(45.dp)
-            .clip(CircleShape)
-        ){
-            Image(
-                painter = painterResource(id = R.drawable.home_space),
-                contentDescription = "Icono",
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop
-            )
-        }
-
-
-    }//AQUI TERMINA EL MAIN BOX
 }//AQUI TERMINA EL COMPOSABLE

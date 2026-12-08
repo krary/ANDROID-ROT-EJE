@@ -96,7 +96,9 @@ AnimatedVisibility(
 *********
 IMPORTANDO LA LIBRERIA NECESARIA PODEMOS POR EJMPLO MOSTRA ICONOS QUE EL SISTEMA CREA POR NOSOTROS EJEMPLO
 PRIMERAMENTE DEBEMOS CONFIGURAR EL ARCHIVO GRADLE MODULE:APP Y AGREGAR EN LAS DEPENDENCIAS LA SIGUIENTE LINEA
+
 implementation("androidx.compose.material:material-icons-extended-android:1.7.8")
+
 Y LUEGO DARLE A SYNC PROYECT 
 
 
@@ -589,6 +591,47 @@ val markTime = TimeSource.Monotonic.markNow()
 if(markTime.elapsedNow() >= 4.seconds){
 	do something
 	}
+
+
+
+<index/>Card
+**************
+
+LOS CARD SON CONTENEDORES QUE NOS PERMITE PONER VARIAS COSAS ADENTRO SEGUN LAS REGLAS DE androidx.compose.material3
+ES DECIR VIENE CON PARAMETROS COMO shape = O colors = POR DEFECTO EL CUAL NOSOTROS PODEMOS PERSONALIZAR
+EL PARAMETRO colors NOS PERMITE DEFINIR TANGO EL COLOR DE NUESTRA TARJETA COMO EL COLOR DE LOS ELEMENTOS QUE ESTAN
+DENTRO DE NUESTRA TARJETA POR EJEMPLO:
+
+Car(modifier = Modifier
+   .fillMaxWidth()
+   .padding(horizontal = 16.dp,vertical = 8.dp),
+ shape = RounderCornerShape(12.dp),
+ colors = CardDefaults.cardColors(/*ESTE ES EL COLOR DE FONDO DE NUESTRA CARD*/ containerColor = Color.DarkGray, 
+                                  /*ESTE ES EL COLOR DE LOS ELEMENTOS QUE ESTA DENTRO*/ contentColor = Color.White))
+
+
+
+<index/>Alignment.TopEnd
+*************
+Alignment.TopEnd significa:
+- Top: parte superior.
+- End: extremo derecho (respetando la dirección del idioma).
+3. ¿Por qué utilizamos Box?
+Porque Box permite superponer y posicionar elementos dentro de un mismo espacio.
+
+Por ejemplo:
+Alignment	Posición
+TopStart	Superior izquierda
+TopEnd	Superior derecha
+Center	Centro
+BottomStart	Inferior izquierda
+BottomEnd	Inferior derecha
+
+
+Quédate con esta idea: cada contenedor de Compose proporciona sus propias funciones de alineación a sus hijos directos. 
+Esto se conoce como Scoped Modifiers.
+SOLO LOS HIJOS DIRECTOS DE Box PUEDEN HEREDAR O PONER Modifier.align 
+
 
 
 
