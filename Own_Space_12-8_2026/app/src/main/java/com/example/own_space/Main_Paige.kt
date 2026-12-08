@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.overscroll
+import androidx.compose.foundation.rememberOverscrollEffect
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -48,6 +50,7 @@ fun Main_Paige(){
    Column(modifier = Modifier
        .fillMaxSize()
        .background(Color(0xFF171923))
+       //.overscroll(rememberOverscrollEffect())
        .verticalScroll(rememberScrollState())
    ){
      Custom_Cards(
@@ -68,7 +71,7 @@ fun Main_Paige(){
 
     Custom_Cards(
         onClick = {},
-        title="Ultima acceso a configuracion",
+        title="Ultimo acceso a la configuracion de el Sistema",
         category = "systema",
         description = "Accede a las ultimas configuracions de el telefono",
         color = Color(0xFF71370E),

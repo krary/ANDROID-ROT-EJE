@@ -633,7 +633,10 @@ Esto se conoce como Scoped Modifiers.
 SOLO LOS HIJOS DIRECTOS DE Box PUEDEN HEREDAR O PONER Modifier.align 
 
 
-
+<index/>Navegation
+******************
+AÑADIMOS LAS DEPENDENCIAS NECESARIAS EN EL ARCHIVO Module:build.gradle
+implementation("androidx.navigation:navigation-compose:2.9.6") 
 
 
 
