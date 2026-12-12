@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Thermostat
 import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,20 +39,23 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.own_space.R
 
 
 @Composable
 fun Main_Paige(){
 
-
-
+Box(modifier = Modifier.fillMaxSize()){
    Column(modifier = Modifier
        .fillMaxSize()
        .background(Color(0xFF171923))
        //.overscroll(rememberOverscrollEffect())
-       .verticalScroll(rememberScrollState())
+       .verticalScroll(rememberScrollState()),
+       verticalArrangement = Arrangement.Center,
+       horizontalAlignment = Alignment.CenterHorizontally
    ){
      Custom_Cards(
          onClick = {},
@@ -76,6 +80,9 @@ fun Main_Paige(){
         description = "Accede a las ultimas configuracions de el telefono",
         color = Color(0xFF71370E),
         icon = Icons.Default.Settings)
+
+}
+
 
 }
 }//AQUI TERMINA EL COMPOSABLE
