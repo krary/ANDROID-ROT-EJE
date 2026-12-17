@@ -42,11 +42,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.example.own_space.R
 
 
 @Composable
-fun Main_Paige(){
+fun Main_Paige(navController: NavController){
 
 Box(modifier = Modifier.fillMaxSize()){
    Column(modifier = Modifier
@@ -58,7 +59,7 @@ Box(modifier = Modifier.fillMaxSize()){
        horizontalAlignment = Alignment.CenterHorizontally
    ){
      Custom_Cards(
-         onClick = {},
+         onClick = {navController.navigate("Temperatura")},
          title="Temperatura",
          category = "Medir",
          description = "Parametros  Termicos y Estado de el Almacenamiento",

@@ -633,12 +633,32 @@ Esto se conoce como Scoped Modifiers.
 SOLO LOS HIJOS DIRECTOS DE Box PUEDEN HEREDAR O PONER Modifier.align 
 
 
-<index/>Navegation
+<index/>NavController
 ******************
 AÑADIMOS LAS DEPENDENCIAS NECESARIAS EN EL ARCHIVO Module:build.gradle
 implementation("androidx.navigation:navigation-compose:2.9.6") 
 
+LA FUNCION PRINCIPAL DE NavController ES PERMITIR NAVEGAR HASTA DIFERENTES TIPO DE PANTALLA DESDE UN ARCHIVO EXTERNO ES DECIR:
+E.J
 
+@Composable
+fun NavigationHost(){
+	val navController = rememberNavController()
+	NavHost(navControler = navController,startDestination = "Home"){
+		composable("Home"){
+			Home(navController = navController)
+		}
+		composable("Screen"){
+			Screen(navController = navController)
+		}
+	}
+}
+
+@Composable
+fun Home(navController: NavController){
+   Button(onClick = {navController.navigate("Screen")}) {
+   	Text("Navigate to Screen")}
+}
 
 
 
