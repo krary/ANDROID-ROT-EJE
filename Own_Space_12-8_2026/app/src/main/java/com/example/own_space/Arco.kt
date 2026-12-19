@@ -28,7 +28,14 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun Arco(){
+var count by remember{mutableStateOf(0f)}
 
+    LaunchedEffect(Unit) {
+        while(count < 360f){
+            count ++
+            delay(100)
+        }
+    }
     Box(modifier = Modifier
         .fillMaxSize()
         .background(Color(0xff171923))) {
@@ -39,9 +46,9 @@ fun Arco(){
 
             Canvas(modifier = Modifier.size(90.dp)){
                  drawArc(
-                     color = Color.Yellow,
-                     startAngle = 180f,
-                     sweepAngle = 90f,
+                     color = if(count<= 90)Color.Yellow else if(count>=90 && count <= 180)Color.Blue else Color.Red,
+                     startAngle = 270f,
+                     sweepAngle = count,
                      useCenter = true,
                      size = Size(500f,500f))
             }
