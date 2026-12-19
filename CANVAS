@@ -16,3 +16,22 @@ Canvas(modifier = Modifier.size(90.dp)){
       topLeft = Offset(78f,34f)     // X , Y OSEA SEPARACION EN LA IZQUIERDA Y SEPARACION HACIA ARRIBA
 	)
 }
+
+
+
+
+<index/>drawCircle
+*****************
+Canvas(modifier = Modifier.size(90.dp)){
+val borderWidth = 4.dp
+val strokeBorder = borderWidth.toPx()
+    drawCircle(
+    	color = Color.Blue,                  //COLOR CON QUE SE DIBUJARÁ NUESTRO CIRCULO
+        radius = 34f,                        //EL TAMAÑO DE NUESTRO CIRCULO
+        center = Offset(10f,20f),            //UBICACION DE NUESTRO CIRCULO X = DESDE LA ZQUIERDA y = DESDE ARRIBA
+        style = Stroke(width = strokeBorder) //SIENDO strokeBorder 
+ 
+    )
+
+	
+}

@@ -20,6 +20,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PaintingStyle.Companion.Stroke
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 
 import androidx.compose.ui.unit.dp
@@ -32,14 +34,18 @@ fun Arco(){
 var count by remember{mutableStateOf(0f)}
 var inset = 0f
 var clave by remember{mutableStateOf(false)}
- if(count == 359f){
-     count = 0f
- }
-    LaunchedEffect(Unit) {
+
+    if(count >359){
+        count = 0f
+        clave = false
+    }
+    LaunchedEffect(!clave) {
         while(count < 360f){
             count +=13
             delay(100)
+
         }
+
     }
     Box(modifier = Modifier
         .fillMaxSize()
@@ -54,28 +60,30 @@ var clave by remember{mutableStateOf(false)}
     }
 
 
-    Canvas(modifier = Modifier.size(10.dp)){
+    Canvas(modifier = Modifier.size(180.dp)){
         val borderWidth = 4.dp
         val strokeBorder = borderWidth.toPx()
         val diameter = this.size.minDimension - strokeBorder
-
+        val x = 589f
+        val y = 367f
         drawCircle(
             color = Color.Blue,
-            radius = diameter,
-            center = Offset(this.size.width / 2f, this.size.height / 2f)
+            radius = diameter / 2f,
+            center = Offset(x,y),
+            style = Stroke(strokeBorder)
 
         )
 
-        /*
+
         drawArc(
 
             color = if(count<= 90)Color.Yellow else if(count>=90 && count <= 180)Color.Blue else Color.Red,
             startAngle = 270f,
             sweepAngle = count,
-            topLeft = Offset(300f,500f),
+            topLeft = Offset(x,y),
             useCenter = true,
             size = Size(500f,500f))
-            */
+
 
     }
 
