@@ -55,6 +55,18 @@ var clave by remember{mutableStateOf(false)}
 
 
     Canvas(modifier = Modifier.size(10.dp)){
+        val borderWidth = 4.dp
+        val strokeBorder = borderWidth.toPx()
+        val diameter = this.size.minDimension - strokeBorder
+
+        drawCircle(
+            color = Color.Blue,
+            radius = diameter,
+            center = Offset(this.size.width / 2f, this.size.height / 2f)
+
+        )
+
+        /*
         drawArc(
 
             color = if(count<= 90)Color.Yellow else if(count>=90 && count <= 180)Color.Blue else Color.Red,
@@ -63,6 +75,8 @@ var clave by remember{mutableStateOf(false)}
             topLeft = Offset(300f,500f),
             useCenter = true,
             size = Size(500f,500f))
+            */
+
     }
 
     }

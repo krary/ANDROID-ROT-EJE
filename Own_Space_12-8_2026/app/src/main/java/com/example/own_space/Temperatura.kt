@@ -52,12 +52,12 @@ fun Temp(modifier: Modifier = Modifier) {
             val topLeft = Offset(inset, inset)
             val arcSize = Size(diameter, diameter)
 
-  /*          drawCircle(
+           /*drawCircle(
                 color = trackColor,
                 radius = diameter / 2f,
                 center = Offset(this.size.width / 2f, this.size.height / 2f)
             )
-*/
+
             drawArc(
                 color = fillColor,
                 startAngle = -90f,
@@ -65,14 +65,14 @@ fun Temp(modifier: Modifier = Modifier) {
                 useCenter = true,
                 topLeft = topLeft,
                 size = arcSize
-            )
+            )*/
 
-    /*        drawCircle(
+          drawCircle(
                 color = fillColor,
                 radius = diameter / 2f,
                 center = Offset(this.size.width / 2f, this.size.height / 2f),
                 style = Stroke(width = strokePx)
-            )*/
+            )
         }
     }
 @Composable
