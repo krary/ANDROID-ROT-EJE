@@ -4,14 +4,15 @@ DRAW ARC NOS PERMITE CREAR UN ARCO POR EJEMPLO EN EL CUAL SEGUN LOS PARAMETROS D
 E.J
 Canvas(modifier = Modifier.size(90.dp)){
 	drawArch(
-		color = Color.Blue, //ESTE ES EL COLOR QUE SE DIBUJARA NUESTRO ARCO 
-		startAngle = 270,   //ESTE ES EL PUNTO DONDE "COMENZARÁ A DIBUJAR NUESTRO ARCO"
-		                    //EL ARCO TIENE 270º = 12 RELOJ
+		color = Color.Blue,         //ESTE ES EL COLOR QUE SE DIBUJARA NUESTRO ARCO 
+		startAngle = 270,           //ESTE ES EL PUNTO DONDE "COMENZARÁ A DIBUJAR NUESTRO ARCO"
+		                            //EL ARCO TIENE 270º = 12 RELOJ
 		                                    0º = 3 RELOJ
 		                                    90º = 6 RELOJ
 		                                    180º= 9 RELOJ
-	  sweepAngle = 90,     //CUANTOS ANGULOS SE DIBUJARA ES DECIR SE LLENARA DE COLOR
-	  useCenter = true,    //DETERMINA SI SE CONECTA CON EL CENTRO
-	  size = Size(10f,10f) //WIDTH , HEIGHT	                                    
+	  sweepAngle = 90,              //CUANTOS ANGULOS SE DIBUJARA ES DECIR SE LLENARA DE COLOR
+	  useCenter = true,             //DETERMINA SI SE CONECTA CON EL CENTRO
+	  size = Size(10f,10f),         //WIDTH , HEIGHT	                                    
+      topLeft = Offset(78f,34f)     // X , Y OSEA SEPARACION EN LA IZQUIERDA Y SEPARACION HACIA ARRIBA
 	)
 }

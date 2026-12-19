@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
@@ -29,10 +30,14 @@ import kotlinx.coroutines.launch
 @Composable
 fun Arco(){
 var count by remember{mutableStateOf(0f)}
-
+var inset = 0f
+var clave by remember{mutableStateOf(false)}
+ if(count == 359f){
+     count = 0f
+ }
     LaunchedEffect(Unit) {
         while(count < 360f){
-            count ++
+            count +=13
             delay(100)
         }
     }
@@ -44,16 +49,20 @@ var count by remember{mutableStateOf(0f)}
         ,verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally){
 
-            Canvas(modifier = Modifier.size(90.dp)){
-                 drawArc(
-                     color = if(count<= 90)Color.Yellow else if(count>=90 && count <= 180)Color.Blue else Color.Red,
-                     startAngle = 270f,
-                     sweepAngle = count,
-                     useCenter = true,
-                     size = Size(500f,500f))
-            }
-
 
         }
     }
+
+
+    Canvas(modifier = Modifier.size(10.dp)){
+        drawArc(
+
+            color = if(count<= 90)Color.Yellow else if(count>=90 && count <= 180)Color.Blue else Color.Red,
+            startAngle = 270f,
+            sweepAngle = count,
+            topLeft = Offset(300f,500f),
+            useCenter = true,
+            size = Size(500f,500f))
+    }
+
     }
