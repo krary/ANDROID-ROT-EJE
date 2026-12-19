@@ -2,6 +2,7 @@ package com.example.own_space
 
 import Main_Paige
 import NavigationHost
+import Temp
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,7 +21,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            NavigationHost()
+            //NavigationHost()
+            Temp()
         }
     }
 }

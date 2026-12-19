@@ -10,6 +10,7 @@ fun NavigationHost(){
         composable("Main_Page"){
             Main_Paige(navController = navController)}
         composable("Temperatura"){
-            Temperatura(navController = navController) }
+            Temperatura(navController = navController)
+        }
     }
 }
