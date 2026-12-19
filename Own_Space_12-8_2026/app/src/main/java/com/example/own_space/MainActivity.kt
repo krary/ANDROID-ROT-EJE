@@ -1,5 +1,6 @@
 package com.example.own_space
 
+import Arco
 import Main_Paige
 import NavigationHost
 import Temp
@@ -22,7 +23,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             //NavigationHost()
-            Temp()
+            //Temp()
+            Arco()
         }
     }
 }
