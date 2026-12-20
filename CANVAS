@@ -1,6 +1,15 @@
+<index/>Canvas(modifier = Modifier.size(90.dp))
+************************************************
+CON ESTO DEFINIMOS EL TAMAÑO DE NUESTRO EL CANVAS EL CUAL POR EJEMPLO SERA UNA CUADRILLA DE 90.dp x 90.dp 
+PODEMOS EN  BASE A ELLO CALCULAR EL CENTRO DE NUESTRO CANVAS CON LAS PROPIEDADES QUE size NOS PROPORCIONA
+ES DECIR
+Offset(size.width / 2f,size.width / 2f) CON ESTO YA TENDRIAMOS EL MISMO CENTRO DE NUESTRO CANVAS
+
+
 <index/>drawArc
 ***************
 DRAW ARC NOS PERMITE CREAR UN ARCO POR EJEMPLO EN EL CUAL SEGUN LOS PARAMETROS DEFINIMOS EL ANGULO:
+
 E.J
 Canvas(modifier = Modifier.size(90.dp)){
 	drawArch(
