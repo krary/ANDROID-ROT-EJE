@@ -660,6 +660,24 @@ fun Home(navController: NavController){
    	Text("Navigate to Screen")}
 }
 
+<index/>.align
+**************
+ESTO ES UNA PROPIEDAD SOLO DE LOS HIJOS DE EL BOX DE MODIFIER QUE NOS PERMITE PONER O UBICAR LOS
+ELEMENTOS DENTRO DE UN BOX SEGUN LO QUE QUERRAMOS ES DECIR
+E.J
+Box(modifier = Modifier .fillMaxSize()){
+ 
+Text("Hello World...",fontSize = 23.sp,FontWeight = FontWeight.Bold,Color.White ,
+modifier = Modifier .align(Alignment.BottomCenter))
+}
+
+ALGUNAS DE LAS PROPIEDADES DE Alignment SON:
+
+BottomStart BottomEnd BottomCenter 
+TopStart    TopEnd    TopCenter
+CenterStart CenterEnd Center
+
+NOTA: SOLO LOS HIJOS DE EL BOX HEREDAN align NO LOS Hijos LOS HIJOS
 
 
 

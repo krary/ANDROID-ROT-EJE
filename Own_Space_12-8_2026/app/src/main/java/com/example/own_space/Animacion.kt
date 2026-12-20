@@ -1,3 +1,4 @@
+import android.graphics.Canvas
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,5 +23,8 @@ fun show_msg(texto : String){
         }
     }
     Text(msg,fontSize = 23.sp,fontWeight =  FontWeight.Bold,color = Color.White)
-
+}
+@Composable
+fun show_arch(top:Float){
+    Canvas()
 }
