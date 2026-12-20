@@ -12,9 +12,15 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,8 +30,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 @Composable
 fun Temperatura(navController: NavController){
@@ -33,8 +41,20 @@ Box(modifier = Modifier
     .fillMaxSize()
     .background(Color(0xff171923)))
 {
-    Row(modifier = Modifier.fillMaxWidth()){
+    Card(modifier = Modifier .fillMaxSize() .padding(12.dp),
+        shape = RoundedCornerShape(123.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Blue, contentColor = Color.White)){
 
+
+
+ Box(modifier = Modifier .fillMaxSize() .padding(12.dp)) {
+     Column(modifier = Modifier.padding(32.dp)) {
+         show_msg("Esto solo es un ejemplo")
+         show_msg("Esto solo es un ejemplo")
+         show_msg("Esto solo es un ejemplo")
+         show_msg("Esto solo es un ejemplo")
+          }//AQUI TERMINA EL COLUMN
+ }    //AQUI TERMINA EL BOX
     }
 
 
