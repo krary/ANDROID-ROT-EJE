@@ -1,3 +1,4 @@
+import android.graphics.Paint
 import android.health.connect.datatypes.units.Temperature
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -12,6 +13,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -55,7 +57,10 @@ Box(modifier = Modifier
 
 
  Box(modifier = Modifier .fillMaxSize() .padding(12.dp)) {
-     Column(modifier = Modifier.padding(32.dp)) {
+     Row(modifier = Modifier
+         .padding(32.dp)
+         , horizontalArrangement = Arrangement.Center) {
+         show_arch(25f)
          show_msg("Esto solo es un ejemplo")
 
           }//AQUI TERMINA EL COLUMN
