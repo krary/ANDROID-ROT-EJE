@@ -25,7 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -42,7 +44,7 @@ Box(modifier = Modifier
     .background(Color(0xff171923)))
 {
     Card(modifier = Modifier .fillMaxSize() .padding(12.dp),
-        shape = RoundedCornerShape(123.dp),
+        shape = RoundedCornerShape(23.dp),
         colors = CardDefaults.cardColors(containerColor = Color.Blue, contentColor = Color.White)){
 
 
@@ -50,10 +52,21 @@ Box(modifier = Modifier
  Box(modifier = Modifier .fillMaxSize() .padding(12.dp)) {
      Column(modifier = Modifier.padding(32.dp)) {
          show_msg("Esto solo es un ejemplo")
-         show_msg("Esto solo es un ejemplo")
-         show_msg("Esto solo es un ejemplo")
-         show_msg("Esto solo es un ejemplo")
+
           }//AQUI TERMINA EL COLUMN
+
+
+ Row(modifier = Modifier
+     .fillMaxWidth()
+     .background(Color(0xff171923))
+     .clip(RoundedCornerShape(123.dp))
+     .align(Alignment.BottomCenter)
+     .padding(22.dp)
+
+   ){
+     show_msg("Esto solo es un ejemplo")
+
+ }
  }    //AQUI TERMINA EL BOX
     }
 
