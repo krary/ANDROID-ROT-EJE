@@ -60,7 +60,7 @@ Box(modifier = Modifier
      Row(modifier = Modifier
          .padding(32.dp)
          , horizontalArrangement = Arrangement.Center) {
-         show_arch(25f)
+         show_arch(100f)
          Spacer(Modifier.width(20.dp))
          show_msg("Esto solo es un ejemplo de lo que puedo hacer digamos que esto sea un texto muy grande entoces quiero saber como se va a mostrar en mi diseño")
 

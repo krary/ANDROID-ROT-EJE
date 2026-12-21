@@ -39,7 +39,7 @@ fun show_msg(texto : String){
 fun show_arch(topAngle:Float){
     var num by remember{mutableStateOf(0f)}
     LaunchedEffect(Unit){
-         while(num <= topAngle){
+         while(num < topAngle){
              num ++
              delay(200)
          }
