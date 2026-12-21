@@ -61,7 +61,8 @@ Box(modifier = Modifier
          .padding(32.dp)
          , horizontalArrangement = Arrangement.Center) {
          show_arch(25f)
-         show_msg("Esto solo es un ejemplo")
+         Spacer(Modifier.width(20.dp))
+         show_msg("Esto solo es un ejemplo de lo que puedo hacer digamos que esto sea un texto muy grande entoces quiero saber como se va a mostrar en mi diseño")
 
           }//AQUI TERMINA EL COLUMN
 
