@@ -689,6 +689,9 @@ var numero = 12
 var num_permitido = numero.coerceIn(0,10)
 println(num_permitido)   //EN ESTE CASO DEVOLVERÁ 10 OSEA SIEMPRE EL NUMERO MAS CERCANO AL LIMITE 
 
+<index/>Intent
+**************
+UN INTENT ES UN MENSAJE ESTRUCTURADO QUE USAS PARA PEDIRLE ALGO AL SISTEMA O A OTRO COMPONENENTE
 
 
 
