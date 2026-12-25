@@ -12,5 +12,8 @@ fun NavigationHost(){
         composable("Temperatura"){
             Temperatura(navController = navController)
         }
+        composable("App_Flotante"){
+            App_Flotante(navController = navController)
+        }
     }
 }

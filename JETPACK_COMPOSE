@@ -691,10 +691,106 @@ println(num_permitido)   //EN ESTE CASO DEVOLVERÁ 10 OSEA SIEMPRE EL NUMERO MAS
 
 <index/>Intent
 **************
-UN INTENT ES UN MENSAJE ESTRUCTURADO QUE USAS PARA PEDIRLE ALGO AL SISTEMA O A OTRO COMPONENENTE
+UN INTENT ES UN MENSAJE ESTRUCTURADO QUE USAS PARA PEDIRLE ALGO AL SISTEMA O A OTRO COMPONENENTE QUE HAGA POR TI
+
+UN INTENT SUELEVE LLEVAR 
+ 							---- > Action (String) (LO QUE QUIERES HACER E.J Intent.ACTION_VIEW, Intent.ACTION_BATTERY_CHANGED).
+
+ 							---- > Component (OPCIONAL):CLASE EXACTA DE DESTINO(ComponentName).
+
+ 							---- > Data/Type (OPCIONAL):URI Y MIME(E.J https://...., tel:...).
+
+ 							---- > Extras (Bundle):PARES CLAVE-VALOR(E.J EXTRA_TEMPERATURE).
+
+ 							---- > Flags COMO TRATAR LA TAREA O LA ENTREGA(E.J FLAG_ACTIVITY_NEW_TASK).
+ 							
+---------------------------------------------------------------------------------------------------------
+UNA IDEA GENERICA Y FUNDAMENTAL ES QUE :                                                                -
+1 INTENT : DESCRIBE UNA OPERACION QUE QUIERES REALIZAR                                                  -
+2 putExtra(): ADJUNTA INFORMACION A DICHO INTENT                                                        -
+3 startActivity(): SOLICITA AL SISTEMA QUE INICIE DICHA ACTIVITY                                        -
+E.J                                                                                                     -
+                                                                                                        -
+                                                                                                        -
+val intent = Intent(context,DetalleActivity::class.java).apply{                                         -
+	putExtra("item_id",42)                                                                              -
+}                                                                                                       -
+                                                                                                        -
+     //CLASE DESTINO                                                                                    -
+                                                                                                        -
+class DetalleActivity : AppCompatActivity() {                                                           -
+                                                                                                        -
+    override fun onCreate(savedInstanceState: Bundle?) {                                                -
+        super.onCreate(savedInstanceState)                                                              -
+                                                                                                        -
+        val id = intent.getIntExtra("item_id", -1)   //-1 BY DEFUALT SI NO TIENE VALOR                  -
+                                                                                                        -
+        println(id)                                                                                     -
+    }                                                                                                   -
+}                                                                                                       -
+                                                                                                        -
+EXPLICACION  : DetalleActivity =           Component (OPCIONAL):CLASE EXACTA DE DESTINO(ComponentName). -
+             : putExtra("item_id",42) =    Extras (Bundle):PARES CLAVE-VALOR(E.J EXTRA_TEMPERATURE).    -
+---------------------------------------------------------------------------------------------------------
+
+
+ACTION_VIEW : CON ESTO DECIMOS "QUIERO QUE ANDROID ABRA O MUESTRE ESTE CONTENIDO" ES DECIR:
+
+
+1. ABRIR UNA PAGINA WEB
+val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://google.com"))
+startActivity(intent) 
+
+¿Qué sucede?
+1. Creas un Intent.
+2. Indicas ACTION_VIEW.
+3. Proporcionas una URI.
+4. Android busca una aplicación compatible.
+5. Normalmente abrirá el navegador.
 
 
 
+2. ABRIR UN NUMERO DE TELEFONO
+val intent = Intent(Intent.ACTION_VIEW,Uri.parse("tel:123456789"))
+
+startActivity(intent)
+
+¿Qué sucede?
+1. Creas un Intent.
+2. Indicas ACTION_VIEW.
+3. Proporcionas una URI.
+4. Android busca una aplicación compatible.
+5. Normalmente abrirá la aplicacion de el telefono.
+
+
+
+3. ABRIR UNA APLICACION GEOGRAFICA
+val intent = Intent(Intent.ACTION_VIEW,Uri.parse("geo:40.4168,-3.7038"))
+
+startActivity(intent)
+
+¿Qué sucede?
+1. Creas un Intent.
+2. Indicas ACTION_VIEW.
+3. Proporcionas una URI.
+4. Android busca una aplicación compatible.
+5. Normalmente abrirá la aplicacion googleMaps.
+
+..........................................................................................................................
+Qué debes comprender: ACTION_VIEW no significa necesariamente abrir una página web. Significa solicitar que se visualice . 
+un recurso. Ese recurso puede ser una página web, una ubicación, un archivo o                                            .
+cualquier contenido que una aplicación compatible pueda mostrar.                                                         .
+..........................................................................................................................
+
+
+
+
+
+
+
+EXPLICITO / IMPLICITO
+A.INTENT EXPLICITO:    ABRE ESTA CLASE EXACTA : ES DECIR SIRVE PARA NAVEGACION INTERNA  
+                       O ARRANCAR UN SERVICIO/RECEPTOR TUYO CONOCIDO
 
 
 

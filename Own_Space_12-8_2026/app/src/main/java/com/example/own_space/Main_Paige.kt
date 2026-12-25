@@ -66,7 +66,7 @@ Box(modifier = Modifier.fillMaxSize()){
          color = Color(0xFF71370E),
          icon = Icons.Default.Thermostat)
        Custom_Cards(
-           onClick = {},
+           onClick = {navController.navigate("App_Flotante")},
            title="App Flotante",
            category = "accesiblilidad",
            description = "Habilite el floating App para lecturas directas",
