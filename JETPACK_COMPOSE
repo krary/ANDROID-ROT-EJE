@@ -783,25 +783,64 @@ cualquier contenido que una aplicación compatible pueda mostrar.               
 ..........................................................................................................................
 
 
+
 EXISTEN CUATRO MECANISMOS LOS CUALES CONVIENE CONOCER 
-1. BroadcastReceiver - RECIBIR EVENTOS DE EL SISTEMA
 
-Ejemplos:
-- Cambios en el estado de la batería.
-- Conexión o desconexión de determinados dispositivos.
-- Cambios en el estado de la red.
+..........................................................................................................................
+1. BroadcastReceiver - RECIBIR EVENTOS DE EL SISTEMA "SE UTILIZA CUANDO ANDROID COMUNICA ALGO QUE HA SUCEDIDO"           .
+Ejemplos:                                                                                                                .
+- Cambios en el estado de la batería.                                                                                    .
+- Conexión o desconexión de determinados dispositivos.                                                                   .
+- Cambios en el estado de la red.                                                                                        .
+                                                                                                                         .   
+val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)                                                                 .
+val batteryIntent = registerReceiver(null,filter)                                                                        .
+val temperatura = batteryIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,-1)                                        .
+..........................................................................................................................
 
 
 
-val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
-val batteryIntent = registerReceiver(null,filter)
-val temperatura = batteryIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,-1) 
+..........................................................................................................................
+2. SYSTEM SERVICES - CONSULTAR LOS SERVICIOS DE EL SISTEMA                                                               .
+ANDROID PROPORCIONA SERVICIOS MEDIANTE getSystemService().                                                               .
+                                                                                                                         .
+Por ejemplo consultar informacion de la bateria                                                                          .
+val batteryManager = getSystemService(BATTERY_SERVICE) as BatteryManager                                                 .
+                                                                                                                         .
+val capacity = batteryManger.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)                                    .
+println("Carga: $capacity %")                                                                                            .
+AQUI NO USAS NINGUN INTENT NI BROADCAST RECEIVER                                                                         .
+..........................................................................................................................
+                                              
 
 
-EXPLICITO / IMPLICITO
-A.INTENT EXPLICITO:    ABRE ESTA CLASE EXACTA : ES DECIR SIRVE PARA NAVEGACION INTERNA  
-                       O ARRANCAR UN SERVICIO/RECEPTOR TUYO CONOCIDO
+<index/>getSystemService
+***********************
+MEDIANTE getSystemService SOLICITAMOS EL SERVICIO "ENCARGADO" DE EL SERVICIO SOLICITADO 
+E.J
 
+...........................................................................
+SENSOR:                                                                   .
+val sensor = getSystemService(Context.SENSOR_SERVICE) as SensorManager    .
+...........................................................................
+
+
+...........................................................................
+BATERIA:                                                                  .
+val bateria = getSystemService(Context.BATTERY_SERVICE) as BatteryManager .
+...........................................................................
+
+
+..........................................................................
+POWER:                                                                   .
+val power = getSystemService(Context.POWER_SERVICE) as PowerManager      .
+..........................................................................
+
+
+..........................................................................
+WIFI:                                                                    .
+wifi = getSystemService(Context.WIFI_SERVICE) as WifiManager            .
+..........................................................................
 
 
 
