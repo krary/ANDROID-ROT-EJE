@@ -783,9 +783,19 @@ cualquier contenido que una aplicación compatible pueda mostrar.               
 ..........................................................................................................................
 
 
+EXISTEN CUATRO MECANISMOS LOS CUALES CONVIENE CONOCER 
+1. BroadcastReceiver - RECIBIR EVENTOS DE EL SISTEMA
+
+Ejemplos:
+- Cambios en el estado de la batería.
+- Conexión o desconexión de determinados dispositivos.
+- Cambios en el estado de la red.
 
 
 
+val filter = IntentFilter(Intent.ACTION_BATTERY_CHANGED)
+val batteryIntent = registerReceiver(null,filter)
+val temperatura = batteryIntent?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE,-1) 
 
 
 EXPLICITO / IMPLICITO
