@@ -39,6 +39,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 @Composable
 fun Temperatura(navController: NavController){
+    var context = LocalContext.current
 Box(modifier = Modifier
     .fillMaxSize()
     .background(Color(0xff171923)))
@@ -57,12 +59,14 @@ Box(modifier = Modifier
 
 
  Box(modifier = Modifier .fillMaxSize() .padding(12.dp)) {
-     Row(modifier = Modifier
+     Column(modifier = Modifier
          .padding(32.dp)
-         , horizontalArrangement = Arrangement.Center) {
-         show_arch(100f)
+         , verticalArrangement = Arrangement.spacedBy(15.dp)) {
+         //show_arch(100f)
          Spacer(Modifier.width(20.dp))
-         show_msg("Esto solo es un ejemplo de lo que puedo hacer digamos que esto sea un texto muy grande entoces quiero saber como se va a mostrar en mi diseño")
+         show_msg("Carga: ${rememberBatteryState(context).carga}")
+         show_msg("Corriente: ${rememberBatteryState(context).corriente}")
+         show_msg("Average de Corriente : ${rememberBatteryState(context).corrienteMedia}")
 
           }//AQUI TERMINA EL COLUMN
 

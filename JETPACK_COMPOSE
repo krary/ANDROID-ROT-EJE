@@ -839,12 +839,32 @@ val power = getSystemService(Context.POWER_SERVICE) as PowerManager      .
 
 ..........................................................................
 WIFI:                                                                    .
-wifi = getSystemService(Context.WIFI_SERVICE) as WifiManager            .
+wifi = getSystemService(Context.WIFI_SERVICE) as WifiManager             .
 ..........................................................................
 
 
 
+RESUMEN  : getSystemService SE ENCARGA DE SOLICITAR AL SISTEMA EL SERVICIO ENCARGADO DE LOS DIFERENTES COMPONENTES
+
+Y PARA ACCEDER A LAS PROPIEDADES UNA VEZ QUE EMULAMOS LA CLASE SOLICTADA PODEMOS ACCEDER A SUS  METODOS PARA CONOCER
+SUS PROPIEDADES E.J
+
+val corriente_media :Int = battery?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_AVERAGE) ?: 0
 
 
 
+
+<index/>BroadcastReceiver
+************************
+ES UN MECANISMO QUE PERMITE RECIVIR MENSAJES (broadcast) ENVIADOS POR ANDROID U OTROS COMPONENTES AUTORIZADOS
+E.J
+
+
+...................................................................................
+val battery = registerReceiver(null,IntentFilter(Intent.ACTION_BATTERY_CHANGED))  .
+...................................................................................
+
+AQUI ESTAS CONSULTANDO EL ESTADO DE BATERIA MEDIANTE UN BROADCASTval carga: Int,
+    val corriente: Int,
+    val corrienteMedia: Int
 

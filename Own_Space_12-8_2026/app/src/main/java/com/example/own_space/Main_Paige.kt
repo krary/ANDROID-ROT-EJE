@@ -60,9 +60,9 @@ Box(modifier = Modifier.fillMaxSize()){
    ){
      Custom_Cards(
          onClick = {navController.navigate("Temperatura")},
-         title="Temperatura",
+         title="Parametros de la Bateria",
          category = "Medir",
-         description = "Parametros  Termicos y Estado de el Almacenamiento",
+         description = "Parametros  Termicos y de alternos",
          color = Color(0xFF71370E),
          icon = Icons.Default.Thermostat)
        Custom_Cards(

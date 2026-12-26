@@ -30,7 +30,7 @@ fun show_msg(texto : String){
     LaunchedEffect(Unit){
         texto.forEach { c ->
             msg += c.toString()
-            delay(10)
+            delay(100)
         }
     }
     Text(msg,fontSize = 23.sp,fontWeight =  FontWeight.Bold,color = Color.White)
